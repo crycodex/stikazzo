@@ -1,0 +1,62 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import brandMark from '../assets/brand/stikazo-mark-green.png';
+---
+
+<Layout
+  title="Página no encontrada — Stikazo"
+  description="No encontramos la página que buscas en Stikazo."
+  currentPath="/404"
+>
+  <section class="not-found section">
+    <div class="container">
+      <div class="not-found-card glass-card">
+        <Image src={brandMark} alt="Logo de Stikazo" width={68} height={68} loading="eager" />
+        <span class="eyebrow">Error 404</span>
+        <h1 class="display-title not-found-title">Este sticker se despegó</h1>
+        <p class="section-subtitle">
+          La página que buscas no existe o cambió de dirección. Puedes volver al inicio o revisar
+          nuestras páginas legales.
+        </p>
+        <div class="not-found-actions">
+          <a href="/" class="btn btn-primary">Volver al inicio</a>
+          <a href="/privacidad" class="btn btn-secondary">Política de privacidad</a>
+          <a href="/terminos" class="btn btn-secondary">Términos y condiciones</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .not-found {
+    min-height: calc(100vh - 220px);
+    display: grid;
+    place-items: center;
+    padding-top: calc(var(--nav-height) + 3rem);
+  }
+
+  .not-found-card {
+    max-width: 620px;
+    margin-inline: auto;
+    padding: clamp(2.5rem, 5vw, 4rem) clamp(1.5rem, 4vw, 3rem);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .not-found-title {
+    font-size: clamp(2rem, 4.5vw, 3rem);
+  }
+
+  .not-found-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+  }
+</style>
