@@ -1,0 +1,195 @@
+---
+import { Image } from 'astro:assets';
+import brandMark from '../assets/brand/stikazo-mark-green.png';
+---
+
+<div class="sound-demo" id="sound-demo">
+  <button
+    type="button"
+    class="sticker-trigger"
+    id="sticker-play-btn"
+    aria-label="Probar efecto de sticker con sonido"
+  >
+    <span class="sticker-ripple" aria-hidden="true"></span>
+    <span class="sticker-avatar">
+      <Image src={brandMark} alt="" width={40} height={40} loading="eager" />
+    </span>
+    <span class="sticker-meta">
+      <span class="sticker-label">Toca para escuchar un Stikazo</span>
+      <span class="sticker-sub">
+        <span class="eq-bars" id="demo-eq" aria-hidden="true">
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+        </span>
+        <span id="demo-status">Ogg Opus · 48 kHz · Normalizado</span>
+      </span>
+    </span>
+    <span class="sticker-badge" aria-hidden="true">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+      </svg>
+    </span>
+  </button>
+</div>
+
+<style>
+  .sound-demo {
+    margin-top: 1.6rem;
+    max-width: 410px;
+  }
+
+  .sticker-trigger {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0.72rem 0.95rem 0.72rem 0.78rem;
+    border-radius: 20px;
+    border: 1px solid rgba(37, 211, 102, 0.28);
+    background: linear-gradient(135deg, rgba(17, 27, 33, 0.92), rgba(16, 53, 41, 0.45));
+    backdrop-filter: blur(14px);
+    text-align: left;
+    overflow: hidden;
+    transition:
+      border-color 0.22s ease,
+      transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.22s ease;
+  }
+
+  .sticker-trigger:hover {
+    border-color: rgba(37, 211, 102, 0.65);
+    transform: translateY(-2px);
+    box-shadow: 0 14px 36px -14px rgba(37, 211, 102, 0.42);
+  }
+
+  .sticker-trigger:active {
+    transform: scale(0.985);
+  }
+
+  .sticker-ripple {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 20% 50%, rgba(37, 211, 102, 0.32), transparent 65%);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .sticker-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    background: rgba(37, 211, 102, 0.14);
+    flex-shrink: 0;
+  }
+
+  .sticker-meta {
+    display: grid;
+    gap: 0.15rem;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .sticker-label {
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: var(--text);
+  }
+
+  .sticker-sub {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--green-tint);
+  }
+
+  .sticker-badge {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--green);
+    color: var(--ink);
+    flex-shrink: 0;
+    box-shadow: 0 6px 18px rgba(37, 211, 102, 0.4);
+  }
+</style>
+
+<script>
+  import gsap from 'gsap';
+
+  const btn = document.getElementById('sticker-play-btn');
+  const eq = document.getElementById('demo-eq');
+  const status = document.getElementById('demo-status');
+  const ripple = btn?.querySelector('.sticker-ripple');
+
+  let audioCtx: AudioContext | null = null;
+  let resetTimer: number | undefined;
+
+  function playStickerPop() {
+    const AudioContextClass = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+    if (!AudioContextClass) return;
+
+    if (!audioCtx) {
+      audioCtx = new AudioContextClass();
+    }
+    if (audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+
+    const now = audioCtx.currentTime;
+    const notes = [523.25, 659.25, 783.99, 1046.5];
+
+    notes.forEach((freq, idx) => {
+      if (!audioCtx) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = idx === 3 ? 'triangle' : 'sine';
+      osc.frequency.setValueAtTime(freq, now + idx * 0.065);
+      osc.frequency.exponentialRampToValueAtTime(freq * 1.03, now + idx * 0.065 + 0.14);
+
+      gain.gain.setValueAtTime(0.001, now + idx * 0.065);
+      gain.gain.exponentialRampToValueAtTime(0.11, now + idx * 0.065 + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.065 + 0.24);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now + idx * 0.065);
+      osc.stop(now + idx * 0.065 + 0.26);
+    });
+  }
+
+  btn?.addEventListener('click', () => {
+    playStickerPop();
+
+    eq?.classList.add('is-playing');
+    if (status) status.textContent = 'Reproduciendo sonido del sticker…';
+
+    if (ripple && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      gsap.fromTo(
+        ripple,
+        { opacity: 0.9, scale: 0.92 },
+        { opacity: 0, scale: 1.08, duration: 0.75, ease: 'power2.out' }
+      );
+      gsap.fromTo(
+        btn,
+        { scale: 0.975 },
+        { scale: 1, duration: 0.45, ease: 'elastic.out(1, 0.5)' }
+      );
+    }
+
+    window.clearTimeout(resetTimer);
+    resetTimer = window.setTimeout(() => {
+      eq?.classList.remove('is-playing');
+      if (status) status.textContent = 'Ogg Opus · 48 kHz · Normalizado';
+    }, 1150);
+  });
+</script>

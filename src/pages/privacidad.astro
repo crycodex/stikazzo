@@ -1,0 +1,321 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const sections = [
+  { id: 'resumen', label: '01 · Resumen ejecutivo' },
+  { id: 'responsable', label: '02 · Responsable y alcance' },
+  { id: 'permisos', label: '03 · Permisos y accesos' },
+  { id: 'whatsapp', label: '04 · Envío a WhatsApp' },
+  { id: 'mas-apps', label: '05 · «Más del desarrollador»' },
+  { id: 'almacenamiento', label: '06 · Datos en tu dispositivo' },
+  { id: 'tiendas', label: '07 · Declaración App Store y Google Play' },
+  { id: 'menores', label: '08 · Privacidad de menores' },
+  { id: 'cambios', label: '09 · Cambios y contacto' },
+];
+---
+
+<Layout
+  title="Política de Privacidad — Stikazo"
+  description="Política de privacidad oficial de Stikazo. No recopilamos, almacenamos en servidores ni compartimos datos personales. Todo ocurre en tu dispositivo."
+  currentPath="/privacidad"
+>
+  <section class="legal-hero">
+    <div class="container">
+      <div class="eyebrow legal-reveal">
+        <span class="eyebrow-dot" aria-hidden="true"></span>
+        Última actualización: 12 de diciembre de 2026
+      </div>
+      <h1 class="display-title legal-title legal-reveal">Política de Privacidad</h1>
+      <p class="section-subtitle legal-reveal" style="max-width: 62ch;">
+        En Stikazo creemos que tus videos, fotos y grabaciones de voz te pertenecen solo a ti. Esta
+        política explica de forma clara qué permisos utiliza la aplicación y por qué tus creaciones
+        nunca salen de tu teléfono.
+      </p>
+    </div>
+  </section>
+
+  <section class="container legal-layout">
+    <aside class="legal-toc legal-reveal" aria-label="Índice de la política de privacidad">
+      <p class="legal-toc-title">Contenido</p>
+      <ul>
+        {sections.map((s) => (
+          <li><a href={`#${s.id}`}>{s.label}</a></li>
+        ))}
+      </ul>
+    </aside>
+
+    <div class="legal-content">
+      <article class="legal-card legal-reveal" id="resumen">
+        <h2><span class="legal-num">01</span> Resumen ejecutivo</h2>
+        <div class="legal-highlight">
+          <strong>Stikazo no recopila, no guarda en servidores propios, no vende y no comparte datos personales.</strong>
+          Todos los stickers (imagen, video, texto y audio) se procesan, codifican y almacenan
+          exclusivamente en tu dispositivo.
+        </div>
+        <p style="margin-top: 1rem;">
+          No necesitas crear una cuenta para usar Stikazo. No integramos SDKs de analítica, redes
+          publicitarias ni rastreadores entre aplicaciones o sitios web.
+        </p>
+      </article>
+
+      <article class="legal-card legal-reveal" id="responsable">
+        <h2><span class="legal-num">02</span> Responsable y alcance</h2>
+        <p>
+          <strong>Stikazo</strong> (identificador de paquete <code>com.crycode.stikazo</code>) es
+          una aplicación móvil para crear stickers con y sin sonido para WhatsApp, desarrollada y
+          publicada por <strong>cry.code</strong>.
+        </p>
+        <p>
+          Esta Política de Privacidad aplica a la aplicación Stikazo en sus versiones para
+          <strong>iOS / iPadOS</strong> y <strong>Android</strong>, así como a este sitio web
+          informativo.
+        </p>
+      </article>
+
+      <article class="legal-card legal-reveal" id="permisos">
+        <h2><span class="legal-num">03</span> Qué usa la app y para qué</h2>
+        <p>
+          Stikazo solicita únicamente los permisos mínimos del sistema operativo necesarios para
+          crear y guardar tus stickers cuando decides usar cada función:
+        </p>
+
+        <div class="legal-table-wrap">
+          <table class="legal-table">
+            <thead>
+              <tr>
+                <th>Acceso / Permiso</th>
+                <th>Finalidad dentro de Stikazo</th>
+                <th>¿Sale del teléfono?</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Cámara</strong></td>
+                <td>Grabar un video o tomar una foto para convertirla en sticker.</td>
+                <td><span class="badge-no">No</span></td>
+              </tr>
+              <tr>
+                <td><strong>Micrófono</strong></td>
+                <td>Grabar audio con tu voz para el sonido de tu sticker (hasta 30 s).</td>
+                <td><span class="badge-no">No</span></td>
+              </tr>
+              <tr>
+                <td><strong>Fotos, videos y archivos</strong> (selector del sistema)</td>
+                <td>
+                  Elegir la imagen, GIF, video o pista de audio con la que creas tu sticker. Solo se
+                  lee el archivo específico que seleccionas. En Android se utiliza el selector
+                  nativo del sistema sin pedir acceso amplio a toda tu galería.
+                </td>
+                <td><span class="badge-no">No</span></td>
+              </tr>
+              <tr>
+                <td><strong>Guardar en la galería</strong></td>
+                <td>
+                  Exportar el video MP4 de tu sticker en tu galería únicamente cuando tocas
+                  «Guardar en galería».
+                </td>
+                <td><span class="badge-no">No</span></td>
+              </tr>
+              <tr>
+                <td><strong>Marcas de tiempo de archivos locales</strong></td>
+                <td>
+                  Leer fechas de modificación de tus propios archivos dentro de la carpeta privada
+                  de la app para ordenar «Mis creaciones» (categoría iOS <code>C617.1</code>).
+                </td>
+                <td><span class="badge-no">No</span></td>
+              </tr>
+              <tr>
+                <td><strong>Internet</strong></td>
+                <td>
+                  Mostrar otras aplicaciones del desarrollador en <em>Ajustes › Más del
+                  desarrollador</em>.
+                </td>
+                <td>Solo la consulta a la tienda (ver sección 05)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p style="margin-top: 1rem;">
+          Puedes revocar cualquiera de estos permisos en todo momento desde los ajustes de sistema
+          de tu iPhone, iPad o dispositivo Android.
+        </p>
+      </article>
+
+      <article class="legal-card legal-reveal" id="whatsapp">
+        <h2><span class="legal-num">04</span> Envío de stickers a WhatsApp</h2>
+        <p>
+          Cuando tocas <strong>«Agregar a WhatsApp»</strong> o compartes un sticker, Stikazo
+          transfiere localmente en tu propio teléfono el pack (imágenes WebP, icono de bandeja y
+          sonidos Ogg Opus) o el archivo MP4 directamente a la aplicación de WhatsApp instalada en tu
+          dispositivo (mediante el ContentProvider oficial en Android o el portapapeles/interfaz de
+          WhatsApp en iOS).
+        </p>
+        <p>
+          A partir del momento en que los stickers se importan o envían dentro de WhatsApp, rige la{' '}
+          <a
+            href="https://www.whatsapp.com/legal/privacy-policy"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Política de Privacidad de WhatsApp
+          </a>
+          . Stikazo es una aplicación independiente y no tiene afiliación ni relación con WhatsApp
+          LLC ni con Meta Platforms, Inc.
+        </p>
+      </article>
+
+      <article class="legal-card legal-reveal" id="mas-apps">
+        <h2><span class="legal-num">05</span> Sección «Más del desarrollador»</h2>
+        <p>
+          Al abrir la pantalla de <strong>Ajustes</strong>, Stikazo puede consultar la lista pública
+          de aplicaciones publicadas por <strong>cry.code</strong> en el{' '}
+          <strong>App Store (Apple)</strong> o en <strong>Google Play (Google)</strong>.
+        </p>
+        <p>
+          Esa solicitud va directamente desde tu dispositivo hacia los servidores de Apple o Google,
+          quienes reciben únicamente la información técnica estándar de cualquier conexión a
+          internet (como tu dirección IP, idioma o país de tienda) conforme a sus propias políticas
+          de privacidad:
+        </p>
+        <ul>
+          <li>
+            <a
+              href="https://www.apple.com/legal/privacy/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Política de privacidad de Apple
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://policies.google.com/privacy"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Política de privacidad de Google
+            </a>
+          </li>
+        </ul>
+        <p>
+          Stikazo no envía identificadores personales, no rastrea tus clics ni guarda información de
+          esa consulta. El resto de la aplicación funciona completamente sin conexión a internet.
+        </p>
+      </article>
+
+      <article class="legal-card legal-reveal" id="almacenamiento">
+        <h2><span class="legal-num">06</span> Datos guardados en tu teléfono y eliminación</h2>
+        <p>
+          Tus stickers creados, tus packs (<code>packs.json</code>) y tus preferencias locales
+          (<code>settings.json</code>: tema seleccionado e introducción vista) se guardan únicamente
+          en el almacenamiento privado de la aplicación en tu dispositivo.
+        </p>
+        <p>
+          <strong>Control total y borrado inmediato:</strong> puedes eliminar stickers individuales,
+          varios a la vez o packs completos desde dentro de Stikazo. Al desinstalar la aplicación,
+          el sistema operativo elimina todos los datos almacenados localmente por Stikazo (salvo los
+          videos que hayas guardado expresamente en tu galería o los packs ya importados en
+          WhatsApp).
+        </p>
+      </article>
+
+      <article class="legal-card legal-reveal" id="tiendas">
+        <h2><span class="legal-num">07</span> Declaración para App Store y Google Play</h2>
+        <p>
+          En cumplimiento de los requisitos de transparencia de Apple (<code>PrivacyInfo.xcprivacy</code>)
+          y de la sección de Seguridad de Datos de Google Play:
+        </p>
+        <ul>
+          <li><strong>Rastreo (Tracking):</strong> No (<code>NSPrivacyTracking = false</code>).</li>
+          <li><strong>Datos recopilados vinculados a tu identidad:</strong> Ninguno.</li>
+          <li><strong>Datos recopilados no vinculados a tu identidad:</strong> Ninguno.</li>
+          <li><strong>Datos compartidos con terceros:</strong> Ninguno.</li>
+          <li><strong>Cifrado de exportación no exento:</strong> No (<code>ITSAppUsesNonExemptEncryption = false</code>).</li>
+        </ul>
+      </article>
+
+      <article class="legal-card legal-reveal" id="menores">
+        <h2><span class="legal-num">08</span> Privacidad de menores</h2>
+        <p>
+          Stikazo no está dirigida a menores de 13 años (o la edad mínima equivalente según la
+          legislación local aplicable) y no recopila intencionadamente ni de ninguna otra forma
+          datos personales de menores ni de ningún otro usuario.
+        </p>
+      </article>
+
+      <article class="legal-card legal-reveal" id="cambios">
+        <h2><span class="legal-num">09</span> Cambios a esta política y contacto</h2>
+        <p>
+          Si en el futuro cambiamos las prácticas de privacidad de Stikazo, actualizaremos esta
+          página con la nueva fecha de revisión antes de que los cambios entren en vigor.
+        </p>
+        <p>
+          Si tienes preguntas o solicitudes sobre esta Política de Privacidad, puedes escribir al
+          correo de soporte indicado en la ficha oficial de Stikazo de <strong>cry.code</strong> en{' '}
+          <a
+            href="https://apps.apple.com/ng/developer/cristhia-recalde/id1822686926"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            App Store
+          </a>{' '}
+          o{' '}
+          <a
+            href="https://play.google.com/store/apps/developer?id=cry.code"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Google Play
+          </a>
+          . También puedes revisar nuestros <a href="/terminos">Términos y Condiciones de Uso</a>.
+        </p>
+      </article>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .legal-title {
+    font-size: clamp(2.25rem, 5vw, 3.6rem);
+    margin: 1rem 0 0.9rem;
+  }
+
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.86em;
+    color: var(--green-tint);
+    background: rgba(37, 211, 102, 0.1);
+    padding: 0.14rem 0.42rem;
+    border-radius: 6px;
+  }
+</style>
+
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const mm = gsap.matchMedia();
+  mm.add('(prefers-reduced-motion: no-preference)', () => {
+    gsap.utils.toArray<HTMLElement>('.legal-reveal').forEach((el, idx) => {
+      gsap.from(el, {
+        y: 22,
+        opacity: 0,
+        duration: 0.62,
+        delay: idx < 3 ? idx * 0.07 : 0,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger:
+          idx < 3
+            ? undefined
+            : {
+                trigger: el,
+                start: 'top 88%',
+                once: true,
+              },
+      });
+    });
+  });
+</script>

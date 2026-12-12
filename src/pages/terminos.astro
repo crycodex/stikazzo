@@ -1,0 +1,292 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const sections = [
+  { id: 'aceptacion', label: '01 · Aceptación y titularidad' },
+  { id: 'servicio', label: '02 · Descripción de Stikazo' },
+  { id: 'requisitos', label: '03 · Requisitos y compatibilidad' },
+  { id: 'contenido', label: '04 · Contenido del usuario' },
+  { id: 'uso-aceptable', label: '05 · Uso aceptable' },
+  { id: 'whatsapp', label: '06 · Independencia de WhatsApp' },
+  { id: 'codigo-abierto', label: '07 · Licencias y código abierto' },
+  { id: 'responsabilidad', label: '08 · Garantías y responsabilidad' },
+  { id: 'modificaciones', label: '09 · Cambios y contacto' },
+];
+---
+
+<Layout
+  title="Términos y Condiciones — Stikazo"
+  description="Términos y condiciones de uso de Stikazo, requisitos técnicos de WhatsApp, responsabilidad del contenido y avisos de licencias de código abierto (FFmpeg LGPL v3)."
+  currentPath="/terminos"
+>
+  <section class="legal-hero">
+    <div class="container">
+      <div class="eyebrow legal-reveal">
+        <span class="eyebrow-dot" aria-hidden="true"></span>
+        Última actualización: 12 de diciembre de 2026
+      </div>
+      <h1 class="display-title legal-title legal-reveal">Términos y Condiciones</h1>
+      <p class="section-subtitle legal-reveal" style="max-width: 64ch;">
+        Estas condiciones regulan el uso de la aplicación móvil Stikazo y sus recursos asociados.
+        Al descargar o utilizar Stikazo, aceptas los términos descritos a continuación.
+      </p>
+    </div>
+  </section>
+
+  <section class="container legal-layout">
+    <aside class="legal-toc legal-reveal" aria-label="Índice de términos y condiciones">
+      <p class="legal-toc-title">Contenido</p>
+      <ul>
+        {sections.map((s) => (
+          <li><a href={`#${s.id}`}>{s.label}</a></li>
+        ))}
+      </ul>
+    </aside>
+
+    <div class="legal-content">
+      <article class="legal-card legal-reveal" id="aceptacion">
+        <h2><span class="legal-num">01</span> Aceptación y titularidad</h2>
+        <p>
+          <strong>Stikazo</strong> es desarrollada y publicada por <strong>cry.code</strong>. Al
+          instalar, acceder o utilizar la aplicación en dispositivos iOS, iPadOS o Android, aceptas
+          quedar vinculado por estos Términos y Condiciones y por nuestra{' '}
+          <a href="/privacidad">Política de Privacidad</a>. Si no estás de acuerdo con alguna parte,
+          debes dejar de usar la aplicación y desinstalarla.
+        </p>
+        <p>
+          Se te concede una licencia personal, limitada, no exclusiva, intransferible y revocable
+          para descargar y utilizar Stikazo con fines personales y lícitos en dispositivos que
+          poseas o controles, conforme a las reglas de uso del App Store de Apple o Google Play.
+        </p>
+      </article>
+
+      <article class="legal-card legal-reveal" id="servicio">
+        <h2><span class="legal-num">02</span> Descripción del servicio</h2>
+        <p>
+          Stikazo es una herramienta de edición multimedia local que te permite crear stickers
+          estáticos y animados, con o sin audio, a partir de imágenes, GIFs, videos, fotografías,
+          grabaciones de voz, archivos de audio o texto, para guardarlos en tu dispositivo o
+          exportarlos como packs hacia WhatsApp.
+        </p>
+        <p>
+          Todo el procesamiento multimedia ocurre localmente en tu teléfono sin depender de
+          servidores remotos de cry.code.
+        </p>
+      </article>
+
+      <article class="legal-card legal-reveal" id="requisitos">
+        <h2><span class="legal-num">03</span> Requisitos técnicos y compatibilidad</h2>
+        <p>
+          El correcto funcionamiento de ciertas funciones depende del hardware de tu dispositivo y
+          de requisitos impuestos por terceros (en particular, WhatsApp):
+        </p>
+        <ul>
+          <li>
+            <strong>Sistema operativo:</strong> iOS / iPadOS 15.0 o superior, o Android 7.0 (API 24)
+            o superior.
+          </li>
+          <li>
+            <strong>Stickers con sonido en WhatsApp:</strong> requieren WhatsApp versión
+            <strong>2.26.48 o superior</strong> (Android 2.26.48.10+ / iOS 2.26.48.23+). En
+            versiones anteriores de WhatsApp los packs pueden importarse sin sonido.
+          </li>
+          <li>
+            <strong>Reglas de packs de WhatsApp:</strong> cada pack debe contener entre
+            <strong>3 y 30 stickers</strong> y no puede mezclar stickers animados con estáticos. Los
+            stickers WebP animados están limitados a 500 KB, los estáticos a 100 KB y el sonido Ogg
+            Opus a ≤ 10 segundos y ≤ 1 MB.
+          </li>
+          <li>
+            <strong>Codificación por hardware:</strong> la exportación de video MP4 (512×512 H.264)
+            utiliza los codificadores nativos del dispositivo (MediaCodec en Android / VideoToolbox
+            en iOS). Algunos archivos dañados o con códecs no soportados por el dispositivo pueden
+            no procesarse.
+          </li>
+        </ul>
+      </article>
+
+      <article class="legal-card legal-reveal" id="contenido">
+        <h2><span class="legal-num">04</span> Contenido del usuario y propiedad intelectual</h2>
+        <p>
+          <strong>Tú conservas todos los derechos</strong> sobre las fotos, videos, textos y pistas
+          de audio que importes, grabes o crees con Stikazo. Como Stikazo no sube ni aloja tus
+          archivos, cry.code no reclama propiedad ni licencia sobre tus creaciones.
+        </p>
+        <p>
+          Eres el único responsable del contenido que proceses, guardes o compartas mediante la
+          aplicación. Al usar Stikazo declaras y garantizas que cuentas con los derechos, permisos
+          o licencias necesarios sobre las imágenes, videos, música, voces y marcas que incorpores
+          en tus stickers, y que su creación o difusión no infringe derechos de autor, derechos de
+          imagen, marcas registradas ni la privacidad de terceros.
+        </p>
+      </article>
+
+      <article class="legal-card legal-reveal" id="uso-aceptable">
+        <h2><span class="legal-num">05</span> Uso aceptable</h2>
+        <p>Te comprometes a no utilizar Stikazo para:</p>
+        <ul>
+          <li>Crear o distribuir contenido ilegal, difamatorio, abusivo, de acoso o que vulnere derechos de terceros.</li>
+          <li>Infringir las condiciones de servicio de WhatsApp ni de las tiendas de aplicaciones.</li>
+          <li>Descompilar, realizar ingeniería inversa o redistribuir comercialmente la aplicación fuera de lo permitido por la ley o por las licencias de código abierto aplicables.</li>
+        </ul>
+      </article>
+
+      <article class="legal-card legal-reveal" id="whatsapp">
+        <h2><span class="legal-num">06</span> Independencia respecto a WhatsApp y Meta</h2>
+        <div class="legal-highlight">
+          <strong>Stikazo no está afiliada, asociada, patrocinada ni respaldada por WhatsApp LLC ni por Meta Platforms, Inc.</strong>
+        </div>
+        <p style="margin-top: 1rem;">
+          «WhatsApp» es una marca registrada propiedad de WhatsApp LLC. La integración de packs de
+          stickers con y sin sonido utiliza los mecanismos públicos habilitados por WhatsApp para
+          aplicaciones de terceros. Si WhatsApp modifica, restringe o descontinúa en el futuro el
+          soporte de packs o de sonidos por sticker, cry.code no puede garantizar la continuidad de
+          dicha compatibilidad, aunque procurará actualizar la aplicación cuando sea técnicamente
+          viable.
+        </p>
+      </article>
+
+      <article class="legal-card legal-reveal" id="codigo-abierto">
+        <h2><span class="legal-num">07</span> Licencias y software de código abierto</h2>
+        <p>
+          Todos los derechos de marca, logotipo («sticker sonoro»), diseño visual y código propio de
+          Stikazo pertenecen a <strong>cry.code</strong>.
+        </p>
+        <p>
+          Stikazo incorpora componentes de software de código abierto, cuyas licencias completas
+          también pueden consultarse dentro de la app en <em>Ajustes › Licencias de código abierto</em>:
+        </p>
+        <ul>
+          <li>
+            <strong>FFmpeg y <code>ffmpeg_kit_flutter_new_full</code> (GNU LGPL v3):</strong>
+            Stikazo utiliza{' '}
+            <a href="https://ffmpeg.org" target="_blank" rel="noopener noreferrer">FFmpeg</a> a
+            través de <code>ffmpeg_kit_flutter_new_full</code> bajo licencia{' '}
+            <a
+              href="https://www.gnu.org/licenses/lgpl-3.0.html"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GNU LGPL versión 3
+            </a>
+            . FFmpeg se enlaza de forma dinámica (bibliotecas <code>.so</code> en Android y
+            XCFrameworks dinámicos en iOS) y no ha sido modificado. Código fuente disponible en{' '}
+            <a href="https://ffmpeg.org/download.html" target="_blank" rel="noopener noreferrer">
+              ffmpeg.org/download.html
+            </a>{' '}
+            y{' '}
+            <a
+              href="https://github.com/sk3llo/ffmpeg_kit_flutter"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              github.com/sk3llo/ffmpeg_kit_flutter
+            </a>
+            .
+          </li>
+          <li>
+            <strong><code>whatsapp_stickers_injector</code> (Licencia MIT):</strong> integración
+            de packs de stickers para Android e iOS adaptada para incluir audio por sticker conforme
+            a la especificación oficial de WhatsApp.
+          </li>
+          <li>
+            <strong>Flutter y paquetes comunitarios:</strong> sujetos a sus respectivas licencias
+            BSD, MIT y Apache 2.0 listadas en la app.
+          </li>
+        </ul>
+      </article>
+
+      <article class="legal-card legal-reveal" id="responsabilidad">
+        <h2><span class="legal-num">08</span> Disponibilidad, garantías y limitación de responsabilidad</h2>
+        <p>
+          Stikazo se proporciona <strong>«tal cual» («as is») y «según disponibilidad»</strong>, sin
+          garantías expresas ni implícitas de funcionamiento ininterrumpido o adecuación a un
+          propósito particular, en la máxima medida permitida por la legislación aplicable.
+        </p>
+        <p>
+          Dado que todos tus stickers se almacenan únicamente en tu teléfono, te recomendamos
+          conservar copias de seguridad de tus archivos originales. En la medida permitida por la
+          ley, <strong>cry.code</strong> no será responsable por pérdidas de archivos locales,
+          incompatibilidades derivadas de actualizaciones de terceros (como WhatsApp, iOS o Android)
+          ni por daños indirectos o consecuentes derivados del uso o imposibilidad de uso de la
+          aplicación.
+        </p>
+      </article>
+
+      <article class="legal-card legal-reveal" id="modificaciones">
+        <h2><span class="legal-num">09</span> Modificaciones y contacto</h2>
+        <p>
+          Podemos actualizar estos Términos y Condiciones cuando incorporemos nuevas funciones o
+          cambios legales o técnicos. La versión vigente estará siempre publicada en esta dirección
+          con su fecha de última actualización. El uso continuado de Stikazo tras la publicación de
+          cambios implica su aceptación.
+        </p>
+        <p>
+          Para soporte, avisos legales o consultas relacionadas con estos términos, escribe al
+          correo de contacto publicado en la ficha oficial de <strong>cry.code</strong> en{' '}
+          <a
+            href="https://apps.apple.com/ng/developer/cristhia-recalde/id1822686926"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            App Store
+          </a>{' '}
+          o{' '}
+          <a
+            href="https://play.google.com/store/apps/developer?id=cry.code"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Google Play
+          </a>
+          . Consulta también nuestra <a href="/privacidad">Política de Privacidad</a>.
+        </p>
+      </article>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .legal-title {
+    font-size: clamp(2.25rem, 5vw, 3.6rem);
+    margin: 1rem 0 0.9rem;
+  }
+
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.86em;
+    color: var(--green-tint);
+    background: rgba(37, 211, 102, 0.1);
+    padding: 0.14rem 0.42rem;
+    border-radius: 6px;
+  }
+</style>
+
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const mm = gsap.matchMedia();
+  mm.add('(prefers-reduced-motion: no-preference)', () => {
+    gsap.utils.toArray<HTMLElement>('.legal-reveal').forEach((el, idx) => {
+      gsap.from(el, {
+        y: 22,
+        opacity: 0,
+        duration: 0.62,
+        delay: idx < 3 ? idx * 0.07 : 0,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger:
+          idx < 3
+            ? undefined
+            : {
+                trigger: el,
+                start: 'top 88%',
+                once: true,
+              },
+      });
+    });
+  });
+</script>
