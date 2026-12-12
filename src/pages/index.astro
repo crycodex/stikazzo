@@ -127,6 +127,10 @@ const steps = [
 
 const faqs = [
   {
+    q: '¿Qué es Stikazo y cómo funciona?',
+    a: 'Stikazo es una aplicación móvil para iOS (iPhone y iPad) y Android desarrollada por cry.code que permite crear stickers con sonido para WhatsApp a partir de videos, GIFs, fotos o texto. Todo el procesamiento —recorte 1:1 en 512×512, compresión WebP/MP4 y audio Ogg Opus normalizado— ocurre 100 % en tu teléfono sin cuentas ni servidores.',
+  },
+  {
     q: '¿Qué versión de WhatsApp necesito para que los stickers suenen?',
     a: 'Los stickers con sonido en packs de terceros funcionan en WhatsApp 2.26.48 o superior (Android 2.26.48.10+ e iOS 2.26.48.23+). Si usas una versión anterior, el pack se agrega normalmente sin sonido; en cuanto actualices WhatsApp, vuelve a enviar el pack desde Stikazo.',
   },
@@ -147,12 +151,97 @@ const faqs = [
     a: 'Stikazo está disponible para iOS 15.0 o superior (iPhone y iPad) y Android 7.0 o superior (API 24+), con soporte completo de tema claro, oscuro y automático.',
   },
 ];
+
+const siteOrigin = Astro.site ?? new URL('https://stikazo.vercel.app');
+const homeUrl = new URL('/', siteOrigin).href;
+const ogImageUrl = new URL('/og-image.png', siteOrigin).href;
+const iconUrl = new URL('/og-icon.png', siteOrigin).href;
+
+const structuredData = [
+  {
+    '@type': 'Organization',
+    '@id': `${homeUrl}#organization`,
+    name: 'cry.code',
+    url: homeUrl,
+    logo: iconUrl,
+    sameAs: [
+      'https://apps.apple.com/ng/developer/cristhia-recalde/id1822686926',
+      'https://play.google.com/store/apps/developer?id=cry.code',
+    ],
+  },
+  {
+    '@type': 'WebSite',
+    '@id': `${homeUrl}#website`,
+    url: homeUrl,
+    name: 'Stikazo',
+    inLanguage: 'es',
+    publisher: { '@id': `${homeUrl}#organization` },
+  },
+  {
+    '@type': 'SoftwareApplication',
+    '@id': `${homeUrl}#app`,
+    name: 'Stikazo',
+    alternateName: 'Stikazo — Stickers con sonido para WhatsApp',
+    description:
+      'Crea stickers con sonido para WhatsApp a partir de videos, GIFs, fotos o texto, 100 % en tu dispositivo. Compatible con packs con audio Ogg Opus para WhatsApp 2.26.48+ y video cuadrado MP4 512×512.',
+    url: homeUrl,
+    image: ogImageUrl,
+    screenshot: ogImageUrl,
+    applicationCategory: 'MultimediaApplication',
+    operatingSystem: 'iOS 15.0+, iPadOS 15.0+, Android 7.0+',
+    softwareVersion: '1.0.0',
+    inLanguage: ['es', 'en'],
+    author: { '@id': `${homeUrl}#organization` },
+    publisher: { '@id': `${homeUrl}#organization` },
+    installUrl: [
+      'https://apps.apple.com/ng/developer/cristhia-recalde/id1822686926',
+      'https://play.google.com/store/apps/developer?id=cry.code',
+    ],
+    permissions: 'Cámara, micrófono, selector de fotos/videos y guardar en galería (todo procesado localmente sin subir datos).',
+    featureList: [
+      'Stickers con sonido Ogg Opus mono 48 kHz normalizado para WhatsApp 2.26.48+',
+      'Creación desde galería (imagen, GIF o video), cámara, foto o solo texto',
+      'Audio original, archivo externo (MP3, M4A, WAV, AAC, OGG) o grabación con micrófono hasta 30 s',
+      'Ajuste de sincronía de audio de ±1 segundo y texto superpuesto personalizable',
+      'Compresión automática WebP (≤ 500 KB animado / ≤ 100 KB estático) y MP4 512×512 H.264',
+      'Procesamiento 100 % local en el dispositivo con FFmpeg, sin cuentas ni servidores',
+    ],
+  },
+  {
+    '@type': 'HowTo',
+    '@id': `${homeUrl}#howto`,
+    name: 'Cómo crear y enviar stickers con sonido a WhatsApp con Stikazo',
+    description:
+      'Guía en 3 pasos para crear packs de stickers con audio en Stikazo y usarlos en tus chats de WhatsApp.',
+    inLanguage: 'es',
+    step: steps.map((step, idx) => ({
+      '@type': 'HowToStep',
+      position: idx + 1,
+      name: step.title,
+      text: step.desc,
+    })),
+  },
+  {
+    '@type': 'FAQPage',
+    '@id': `${homeUrl}#faq`,
+    inLanguage: 'es',
+    mainEntity: faqs.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.a,
+      },
+    })),
+  },
+];
 ---
 
 <Layout
-  title="Stikazo — Crea stickers con sonido para WhatsApp"
-  description="Convierte videos, GIFs, fotos o texto en stickers con audio para WhatsApp. Procesamiento 100 % local en tu teléfono, sin cuentas ni servidores."
+  title="Stikazo — Crea stickers con sonido para WhatsApp (iOS y Android)"
+  description="Convierte videos, GIFs, fotos o texto en stickers con audio para WhatsApp 2.26.48+. Procesamiento 100 % local en tu teléfono, sin cuentas ni servidores."
   currentPath="/"
+  structuredData={structuredData}
 >
   <!-- HERO -->
   <section class="hero section" id="inicio">
