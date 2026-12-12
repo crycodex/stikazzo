@@ -1,0 +1,201 @@
+---
+import { Image } from 'astro:assets';
+import brandMark from '../assets/brand/stikazo-mark-green.png';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="/" class="footer-logo">
+          <Image
+            src={brandMark}
+            alt="Logo de Stikazo"
+            width={40}
+            height={40}
+            loading="lazy"
+          />
+          <span>Stikazo</span>
+        </a>
+        <p class="footer-desc">
+          Stickers con sonido para WhatsApp, creados 100 % en tu dispositivo. Sin cuentas,
+          sin servidores y sin rastreo.
+        </p>
+        <div class="footer-badges">
+          <span class="footer-pill">iOS 15+</span>
+          <span class="footer-pill">Android 7+</span>
+          <span class="footer-pill">100 % Local</span>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h3>Producto</h3>
+        <ul>
+          <li><a href="/#capturas">Capturas reales</a></li>
+          <li><a href="/#funciones">Funciones</a></li>
+          <li><a href="/#como-funciona">Cómo usarlo en WhatsApp</a></li>
+          <li><a href="/#faq">Preguntas frecuentes</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Legal</h3>
+        <ul>
+          <li><a href="/privacidad">Política de privacidad</a></li>
+          <li><a href="/terminos">Términos y condiciones</a></li>
+          <li><a href="/terminos#codigo-abierto">Licencias (FFmpeg LGPL)</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Tiendas y cry.code</h3>
+        <ul>
+          <li>
+            <a
+              href="https://apps.apple.com/ng/developer/cristhia-recalde/id1822686926"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              App Store (iOS / iPadOS)
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://play.google.com/store/apps/developer?id=cry.code"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Google Play (Android)
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© {year} Stikazo · Desarrollado por <strong>cry.code</strong>.</p>
+      <p class="disclaimer">
+        Stikazo es una aplicación independiente y no está afiliada, asociada ni respaldada por
+        WhatsApp LLC ni Meta Platforms, Inc.
+      </p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--border);
+    background: linear-gradient(180deg, rgba(11, 20, 26, 0.35), rgba(7, 13, 17, 0.96));
+    padding-top: clamp(3.5rem, 6vw, 5rem);
+    padding-bottom: 2.25rem;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.7fr repeat(3, minmax(0, 1fr));
+    gap: clamp(2rem, 4vw, 3rem);
+    padding-bottom: 2.75rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .footer-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.4rem;
+    letter-spacing: -0.025em;
+  }
+
+  .footer-desc {
+    color: var(--text-soft);
+    font-size: 0.94rem;
+    max-width: 34ch;
+    margin: 0.9rem 0 1.25rem;
+  }
+
+  .footer-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .footer-pill {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--green-tint);
+    background: rgba(37, 211, 102, 0.1);
+    border: 1px solid rgba(37, 211, 102, 0.24);
+    border-radius: var(--radius-pill);
+    padding: 0.24rem 0.65rem;
+  }
+
+  .footer-col h3 {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text);
+    margin: 0 0 1rem;
+  }
+
+  .footer-col ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.65rem;
+  }
+
+  .footer-col a {
+    color: var(--text-soft);
+    font-size: 0.92rem;
+    transition: color 0.18s ease;
+  }
+
+  .footer-col a:hover {
+    color: var(--green);
+  }
+
+  .footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem 1.5rem;
+    padding-top: 1.65rem;
+    font-size: 0.84rem;
+    color: var(--text-muted);
+  }
+
+  .footer-bottom p {
+    margin: 0;
+  }
+
+  .footer-bottom strong {
+    color: var(--text-soft);
+  }
+
+  .disclaimer {
+    max-width: 58ch;
+  }
+
+  @media (max-width: 880px) {
+    .footer-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .footer-brand {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .footer-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
